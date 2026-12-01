@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthConnect — Your Health Journey, Personalized &amp; Simplified</title>
+    <link rel="stylesheet" href="./css/landing.css" />
+  </head>
+  <body id="top">
+    
+    <header class="header">
+      <div class="container header-row">
+        <a href="#top" class="brand">HealthConnect</a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="./app.html#/login" class="nav-link">Login</a>
+          <a href="./app.html#/register" class="btn-register">Register</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Your Health Journey, Personalized &amp; Simplified</h1>
+        <p>Find trusted doctors, book appointments, and manage your health seamlessly on HealthConnect</p>
+      </section>
+
+      <section class="demo" aria-labelledby="demo-title">
+        <video
+          class="video"
+          controls
+          preload="metadata"
+          aria-label="How HealthConnect Works video"
+        >
+          <source src="./media/healthcare_scheduling_commercial.mp4" type="video/mp4" />
+          <track
+            kind="captions"
+            src="./media/healthcare_scheduling_commercial.vtt"
+            srclang="en"
+            label="English captions"
+            default
+          />
+          Your browser does not support HTML5 video.
+        </video>
+
+        <details class="transcript">
+          <summary>Video transcript</summary>
+          <p>
+            A person browses healthcare options on a smartphone, reviews appointments on a desktop
+            screen, and speaks with a doctor during a consultation.
+          </p>
+        </details>
+
+        <div class="demo-text">
+          <h2 id="demo-title">Discover How HealthConnect Works</h2>
+          <p>Find the right care, book appointments, and manage your health journey with clarity</p>
+        </div>
+      </section>
+
+      <section class="specialties" aria-labelledby="specialties-title">
+        <h2 id="specialties-title">Specialties</h2>
+
+        <p id="status" class="status" role="status" aria-live="polite">
+          Loading specialties and doctors...
+        </p>
+
+        <div id="specialties-grid" class="specialties-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 HealthConnect. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="./js/landing.js" defer></script>
+  </body>
+</html>
