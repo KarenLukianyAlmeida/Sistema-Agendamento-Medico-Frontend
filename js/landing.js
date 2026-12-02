@@ -62,6 +62,8 @@ function createDoctorCard(doctor) {
   bookLink.className = 'btn-book';
   bookLink.textContent = 'Book';
 
+  bookLink.href = `./app.html#/login?doctorId=${doctor.id}`;
+
   card.append(info, bookLink);
 
   return card;
@@ -124,7 +126,7 @@ function createDoctorsList(doctors, listId) {
 function createSpecialtyCard(specialty, doctors, index) {
   const card = document.createElement('article');
   card.className = 'specialty-card';
-
+  console.log(specialty.name);
   const listId = `doctors-list-${index}`;
   const { header, arrowBtn } = createSpecialtyHeader(specialty, doctors.length, listId);
   const list = createDoctorsList(doctors, listId);
@@ -172,6 +174,9 @@ async function loadHome() {
 
     const [specData, docData] = await Promise.all([specRes.json(), docRes.json()]);
 
+    specData.specialities.forEach((specialty) => {
+      console.log("Specialty: " + specialty.name);
+    });
     const specialties = specData.specialities || [];
     const doctors = docData.doctors || docData.data || [];
 
