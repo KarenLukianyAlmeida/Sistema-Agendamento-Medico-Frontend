@@ -5,7 +5,7 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { PacienteConsultasPage } from './pages/PacienteConsultasPage';
 import { ContaPage } from './pages/ContaPage';
-//import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import './styles/auth.css';
 
 export default function App() {
@@ -29,13 +29,13 @@ export default function App() {
           <Route
             path="/conta"
             element={
-              <RotaProtegida rolesPermitidas={['PATIENT']}>
+              <RotaProtegida rolesPermitidas={['PATIENT', 'ADMIN']}>
                 <ContaPage />
               </RotaProtegida>
             }
           />
 
-          {/* Dashboard administrativo 
+          {/* Dashboard administrativo */}
           <Route
             path="/admin"
             element={
@@ -43,7 +43,7 @@ export default function App() {
                 <AdminDashboardPage />
               </RotaProtegida>
             }
-          />*/}
+          />
 
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>

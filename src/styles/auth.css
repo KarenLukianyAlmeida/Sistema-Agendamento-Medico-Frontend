@@ -534,3 +534,34 @@ body {
   background: #fee2e2;
   color: #991b1b;
 }
+
+/* Destaque de aba / filtro ativo */
+.app-logout-btn[aria-pressed="true"] {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.app-logout-btn[aria-pressed="true"]:hover {
+  background-color: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+}
+
+.admin-tabs {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 4px;
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.admin-tabs .app-logout-btn {
+  border: none;
+  background: transparent;
+}
+
+.admin-tabs .app-logout-btn[aria-pressed="true"] {
+  background-color: var(--brand-primary);
+  color: var(--text-inverse);
+}
