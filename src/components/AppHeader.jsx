@@ -37,13 +37,6 @@ export default function AppHeader() {
               aria-label="Navegação principal"
               className={`app-nav ${menuAberto ? 'app-nav--open' : ''}`}
             >
-                <Link
-                    to="/conta"
-                    className="app-nav-link"
-                    onClick={fecharMenu}
-                  >
-                    Gestão da conta
-                  </Link>
               {utilizador.role === 'PATIENT' && (
                 <>
                   <Link
@@ -65,6 +58,13 @@ export default function AppHeader() {
                   Admin
                 </Link>
               )}
+            <Link
+                    to="/conta"
+                    className="app-nav-link"
+                    onClick={fecharMenu}
+                >
+                    Gestão da conta
+            </Link>
 
               <button
                 type="button"

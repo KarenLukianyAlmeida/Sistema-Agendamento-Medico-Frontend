@@ -455,10 +455,6 @@ body {
   }
 }
 
-.workspace-grid--single {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .workspace-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);

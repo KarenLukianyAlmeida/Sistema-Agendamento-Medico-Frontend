@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AppHeader from '../components/AppHeader';
 import { pedido } from '../services/api';
@@ -19,6 +19,12 @@ export function ContaPage() {
   const [confirmacaoTexto, setConfirmacaoTexto] = useState('');
   const [aEliminar, setAEliminar] = useState(false);
   const [erroEliminar, setErroEliminar] = useState('');
+
+  useEffect(() => {
+      if (!aviso) return;
+      const timer = setTimeout(() => setAviso(''), 4000);
+      return () => clearTimeout(timer);
+    }, [aviso]);
 
   async function handleGuardarPerfil(evento) {
     evento.preventDefault();

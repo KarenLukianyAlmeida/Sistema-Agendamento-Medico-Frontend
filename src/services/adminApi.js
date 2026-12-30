@@ -80,3 +80,23 @@ export function cancelarConsultaAdminApi(id, reason) {
     corpo: { reason },
   });
 }
+
+export function criarUtilizadorAdminApi({ name, email, password, role }) {
+  return pedido('/users', {
+    metodo: 'POST',
+    corpo: { name, email, password, role },
+  });
+}
+
+export function atualizarUtilizadorAdminApi(id, { name, email }) {
+  return pedido(`/users/${id}`, {
+    metodo: 'PUT',
+    corpo: { name, email },
+  });
+}
+
+export function apagarUtilizadorAdminApi(id) {
+  return pedido(`/users/${id}`, {
+    metodo: 'DELETE',
+  });
+}
