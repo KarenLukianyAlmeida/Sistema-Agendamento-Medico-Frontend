@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout';
 import PasswordInput from '../components/PasswordInput';
-import { useSessao } from '../sessao/useSessao';
+import { useSessao } from '../context/useSessao';
 
 const CAMPOS_INICIAIS = {
   email: '',
@@ -11,7 +11,8 @@ const CAMPOS_INICIAIS = {
 
 function rotaPorRole(role) {
   if (role === 'ADMIN') return '/admin';
-  return '/consultas';
+  if (role === 'PATIENT') return '/minhas-consultas';
+  return '/minhas-consultas';
 }
 
 export function LoginPage() {

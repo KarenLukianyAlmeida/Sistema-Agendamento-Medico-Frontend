@@ -1,39 +1,84 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useSessao } from '../sessao/useSessao';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useSessao } from '../context/useSessao';
 
 export default function AppHeader() {
   const { utilizador, sair } = useSessao();
-  const navigate = useNavigate();
+  const [menuAberto, setMenuAberto] = useState(false);
 
-  function handleSair() {
-    sair();
-    navigate('/login', { replace: true });
+  const destinoMarca =
+    utilizador?.role === 'ADMIN' ? '/admin' : '/minhas-consultas';
+
+  function fecharMenu() {
+    setMenuAberto(false);
   }
 
   return (
     <header className="auth-header">
       <div className="auth-header-inner">
-        <a href="/index.html" className="auth-brand">
+        <Link to={destinoMarca} className="auth-brand" onClick={fecharMenu}>
           HealthConnect
-        </a>
+        </Link>
 
-        <nav className="app-nav" aria-label="Área autenticada">
-            <Link to="/consultas" className="app-nav-link">
-                Consultas
-            </Link>
-            {utilizador?.role === 'ADMIN' && (
-                <Link to="/admin" className="app-nav-link">
-                Admin
-                </Link>
-            )}
+        {utilizador && (
+          <>
             <button
-                type="button"
-                onClick={handleSair}
-                className="app-logout-btn"
+              type="button"
+              className="app-menu-toggle"
+              aria-expanded={menuAberto}
+              aria-controls="navegacao-principal"
+              onClick={() => setMenuAberto((prev) => !prev)}
             >
-                Sair
+              {menuAberto ? 'Fechar' : 'Menu'}
             </button>
+
+            <nav
+              id="navegacao-principal"
+              aria-label="Navegação principal"
+              className={`app-nav ${menuAberto ? 'app-nav--open' : ''}`}
+            >
+              {utilizador.role === 'PATIENT' && (
+                <>
+                  <Link
+                    to="/minhas-consultas"
+                    className="app-nav-link"
+                    onClick={fecharMenu}
+                  >
+                    Consultas
+                  </Link>
+                  <Link
+                    to="/conta"
+                    className="app-nav-link"
+                    onClick={fecharMenu}
+                  >
+                    Gestão da conta
+                  </Link>
+                </>
+              )}
+
+              {utilizador.role === 'ADMIN' && (
+                <Link
+                  to="/admin"
+                  className="app-nav-link"
+                  onClick={fecharMenu}
+                >
+                  Admin
+                </Link>
+              )}
+
+              <button
+                type="button"
+                className="app-logout-btn"
+                onClick={() => {
+                  fecharMenu();
+                  sair?.();
+                }}
+              >
+                Sair
+              </button>
             </nav>
+          </>
+        )}
       </div>
     </header>
   );

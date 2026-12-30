@@ -1,21 +1,12 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import RotaProtegida from './components/RotaProtegida';
-import { SessaoProvider } from './sessao/SessaoContext';
+import { SessaoProvider } from './context/SessaoContext';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
-import { ConsultasPage } from './pages/ConsultasPage';
+import { PacienteConsultasPage } from './pages/PacienteConsultasPage';
+import { ContaPage } from './pages/ContaPage';
+//import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import './styles/auth.css';
-
-function PlaceholderArea({ titulo, descricao }) {
-  return (
-    <main className="auth-main">
-      <section className="auth-card">
-        <h1 className="auth-title">{titulo}</h1>
-        <p className="auth-subtitle">{descricao}</p>
-      </section>
-    </main>
-  );
-}
 
 export default function App() {
   return (
@@ -25,26 +16,34 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
-          <Route
-            path="/consultas"
+          {/* Área exclusiva do paciente */}
+          /<Route
+            path="/minhas-consultas"
             element={
-              <RotaProtegida>
-                <ConsultasPage />
+              <RotaProtegida rolesPermitidas={['PATIENT']}>
+                <PacienteConsultasPage />
               </RotaProtegida>
             }
           />
 
           <Route
-            path="/admin"
+            path="/conta"
             element={
-              <RotaProtegida rolesPermitidas={['ADMIN']}>
-                <PlaceholderArea
-                  titulo="Painel Admin"
-                  descricao="Gestão de utilizadores, médicos e agendas."
-                />
+              <RotaProtegida rolesPermitidas={['PATIENT']}>
+                <ContaPage />
               </RotaProtegida>
             }
           />
+
+          {/* Dashboard administrativo 
+          <Route
+            path="/admin"
+            element={
+              <RotaProtegida rolesPermitidas={['ADMIN']}>
+                <AdminDashboardPage />
+              </RotaProtegida>
+            }
+          />*/}
 
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
