@@ -22,7 +22,7 @@
   --shadow-header: 0 2px 8px rgba(8, 127, 140, 0.06);
 
   --container-max: 1100px;
-  --container-gutter: 2rem;
+  --container-gutter: 1rem;
   --gap-sm: 10px;
   --gap-md: 12px;
   --gap-lg: 16px;
@@ -30,10 +30,21 @@
   --transition-fast: 0.25s ease;
 }
 
+@media (min-width: 640px) {
+  :root {
+    --container-gutter: 2rem;
+  }
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
 }
 
 .auth-page {
@@ -46,13 +57,14 @@
   line-height: 1.5;
 }
 
+/* Cabeçalho e navegação mobile-first */
 .auth-header {
   position: sticky;
   top: 0;
   z-index: 50;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 14px 0;
+  padding: 10px 0;
   box-shadow: var(--shadow-header);
 }
 
@@ -60,23 +72,137 @@
   width: min(100% - var(--container-gutter), var(--container-max));
   margin: 0 auto;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem 0.75rem;
 }
 
 .auth-brand {
   color: var(--brand-primary);
   text-decoration: none;
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.08rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
+.app-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-surface);
+  color: var(--brand-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-menu-toggle:hover,
+.app-menu-toggle:focus-visible {
+  background-color: var(--bg-tint);
+  outline: 2px solid rgba(8, 127, 140, 0.35);
+  outline-offset: 2px;
+}
+
+.app-nav {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.app-nav--open {
+  display: flex;
+}
+
+.app-nav-link,
+.app-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.app-nav-link {
+  color: var(--brand-primary);
+  justify-content: flex-start;
+}
+
+.app-nav-link:hover,
+.app-nav-link:focus-visible {
+  background-color: var(--bg-tint);
+}
+
+.app-logout-btn {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--brand-primary);
+  cursor: pointer;
+  width: 100%;
+}
+
+.app-logout-btn:hover,
+.app-logout-btn:focus-visible {
+  background-color: var(--bg-tint);
+}
+
+@media (min-width: 768px) {
+  .auth-header {
+    padding: 14px 0;
+  }
+
+  .auth-header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .app-menu-toggle {
+    display: none;
+  }
+
+  .app-nav,
+  .app-nav--open {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    width: auto;
+    padding-top: 0;
+    border-top: none;
+    gap: var(--gap-md);
+  }
+
+  .app-nav-link {
+    justify-content: center;
+    min-height: 40px;
+  }
+
+  .app-logout-btn {
+    width: auto;
+    min-height: 40px;
+  }
+}
+
+/* Autenticação (Login / Register) */
 .auth-main {
   flex: 1;
   width: min(100% - var(--container-gutter), 460px);
   margin: 0 auto;
-  padding: 28px 0 40px;
+  padding: 24px 0 36px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -104,20 +230,35 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 28px 22px;
+  padding: 24px 18px;
   box-shadow: var(--shadow-header);
+  min-width: 0;
 }
 
 .auth-title {
   margin: 0 0 8px;
-  font-size: 1.75rem;
+  font-size: 1.55rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--text-primary);
 }
 
+@media (min-width: 768px) {
+  .auth-title {
+    font-size: 1.75rem;
+  }
+
+  .auth-main {
+    padding: 40px 0 56px;
+  }
+
+  .auth-card {
+    padding: 36px 32px;
+  }
+}
+
 .auth-subtitle {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--text-secondary);
@@ -126,13 +267,14 @@
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .auth-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .auth-label {
@@ -143,6 +285,7 @@
 
 .auth-input {
   width: 100%;
+  min-width: 0;
   height: 46px;
   padding: 0 14px;
   font-size: 0.95rem;
@@ -204,7 +347,7 @@
 
 .auth-submit-btn {
   width: 100%;
-  height: 46px;
+  min-height: 46px;
   margin-top: 4px;
   border: none;
   border-radius: var(--radius-sm);
@@ -255,6 +398,7 @@
   font-size: 0.9rem;
 }
 
+/* Rodapé */
 .auth-footer {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
@@ -272,60 +416,20 @@
   margin: 0;
 }
 
-@media (min-width: 768px) {
-  .auth-main {
-    padding: 40px 0 56px;
-  }
-
-  .auth-card {
-    padding: 36px 32px;
-  }
-}
-
-/* Navegação autenticada */
-.app-nav {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-md);
-  flex-wrap: wrap;
-}
-
-.app-nav-link {
-  color: var(--brand-primary);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-}
-
-.app-nav-link:hover {
-  background-color: var(--bg-tint);
-}
-
-.app-logout-btn {
-  background: transparent;
-  border: 1px solid var(--border-soft);
-  color: var(--brand-primary);
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.app-logout-btn:hover {
-  background-color: var(--bg-tint);
-}
-
-/* Workspace unificado (Agendar + Agenda) */
+/* Workspace (Consultas, Conta, Admin) */
 .auth-page .workspace-main {
   flex: 1;
   width: min(100% - var(--container-gutter), var(--container-max));
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 2rem 0 3.5rem;
+  padding: 1.5rem 0 3rem;
   display: block;
+}
+
+@media (min-width: 768px) {
+  .auth-page .workspace-main {
+    padding: 2rem 0 3.5rem;
+  }
 }
 
 .workspace-header {
@@ -334,14 +438,21 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
   align-items: start;
+}
+
+@media (min-width: 900px) {
+  .workspace-grid {
+    grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
 }
 
 .workspace-grid--single {
@@ -352,8 +463,15 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  padding: 1.15rem;
   box-shadow: var(--shadow-header);
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .workspace-card {
+    padding: 1.5rem;
+  }
 }
 
 .workspace-card-title {
@@ -362,6 +480,7 @@
   color: var(--text-primary);
 }
 
+/* Listas e cartões de consulta */
 .consultas-lista {
   list-style: none;
   padding: 0;
@@ -374,23 +493,35 @@
 .consulta-item {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1rem 1.15rem;
+  padding: 1rem 1.1rem;
   background: var(--bg-page);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 0.75rem;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .consulta-item {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.15rem;
+  }
 }
 
 .consulta-meta {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  min-width: 0;
 }
 
 .consulta-status {
   display: inline-block;
+  align-self: flex-start;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0.2rem 0.65rem;
@@ -402,10 +533,4 @@
 .consulta-status--cancelada {
   background: #fee2e2;
   color: #991b1b;
-}
-
-@media (max-width: 900px) {
-  .workspace-grid {
-    grid-template-columns: 1fr;
-  }
 }

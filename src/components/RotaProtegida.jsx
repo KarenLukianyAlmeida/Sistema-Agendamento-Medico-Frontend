@@ -1,5 +1,5 @@
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { useSessao } from '../sessao/useSessao';
+import { useSessao } from '../context/useSessao';
 
 export default function RotaProtegida({ children, rolesPermitidas }) {
   const { utilizador, aVerificar } = useSessao();
