@@ -1,12 +1,10 @@
 import { useContext } from 'react';
-import { SessaoContext } from './contexto';
+import { SessaoContext } from './SessaoContext';
 
 export function useSessao() {
-  const contexto = useContext(SessaoContext);
-
-  if (!contexto) {
-    throw new Error('useSessao tem de ser usado dentro do SessaoProvider');
+  const ctx = useContext(SessaoContext);
+  if (!ctx) {
+    throw new Error('useSessao deve ser usado dentro de SessaoProvider');
   }
-
-  return contexto;
+  return ctx;
 }

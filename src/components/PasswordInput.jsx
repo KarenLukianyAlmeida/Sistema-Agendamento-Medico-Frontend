@@ -1,54 +1,45 @@
 import { useState } from 'react';
+import { EyeIcon, EyeOffIcon } from './Icons';
+import styles from './PasswordInput.module.css';
 
 export default function PasswordInput({
   id = 'password',
-  name = 'password',
-  label = 'Password',
+  label = 'Palavra-passe',
   value,
   onChange,
-  placeholder = '••••••••',
-  autoComplete = 'new-password',
-  error,
-  errorId,
+  disabled = false,
+  autoComplete = 'current-password',
 }) {
-  const [visible, setVisible] = useState(false);
+  const [visivel, setVisivel] = useState(false);
 
   return (
-    <div className="auth-field">
-      <label htmlFor={id} className="auth-label">
+    <div className={styles.field}>
+      <label htmlFor={id} className={styles.label}>
         {label}
       </label>
 
-      <div className="auth-password-wrapper">
+      <div className={styles.wrapper}>
         <input
           id={id}
-          name={name}
-          type={visible ? 'text' : 'password'}
-          className="auth-input"
+          type={visivel ? 'text' : 'password'}
+          className={styles.input}
           value={value}
           onChange={onChange}
-          placeholder={placeholder}
+          disabled={disabled}
           autoComplete={autoComplete}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error && errorId ? errorId : undefined}
         />
 
         <button
           type="button"
-          className="auth-password-toggle"
-          onClick={() => setVisible((prev) => !prev)}
-          aria-pressed={visible}
-          aria-label={visible ? 'Hide password' : 'Show password'}
+          className={styles.toggleBtn}
+          onClick={() => setVisivel((atual) => !atual)}
+          disabled={disabled}
+          aria-pressed={visivel}
+          aria-label={visivel ? 'Esconder palavra-passe' : 'Mostrar palavra-passe'}
         >
-          {visible ? 'Hide' : 'Show'}
+          {visivel ? <EyeOffIcon /> : <EyeIcon />}
         </button>
       </div>
-
-      {error && (
-        <p id={errorId} className="auth-field-error" role="alert">
-          {error}
-        </p>
-      )}
     </div>
   );
 }
