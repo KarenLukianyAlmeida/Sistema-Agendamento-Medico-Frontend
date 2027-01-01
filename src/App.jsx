@@ -1,50 +1,26 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import RotaProtegida from './components/RotaProtegida';
-import { SessaoProvider } from './context/SessaoContext';
+import { SessaoProvider } from './context/SessaoProvider';
+import LayoutPublico from './layouts/LayoutPublico';
 import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
-import { PacienteConsultasPage } from './pages/PacienteConsultasPage';
-import { ContaPage } from './pages/ContaPage';
-//import { AdminDashboardPage } from './pages/AdminDashboardPage';
-import './styles/auth.css';
+import './styles/reset.css';
+import './styles/tokens.css';
 
 export default function App() {
   return (
     <SessaoProvider>
       <HashRouter>
         <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route element={<LayoutPublico />}>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<p>Registo em breve</p>} />
+          </Route>
 
-          {/* Área exclusiva do paciente */}
-          /<Route
-            path="/minhas-consultas"
-            element={
-              <RotaProtegida rolesPermitidas={['PATIENT']}>
-                <PacienteConsultasPage />
-              </RotaProtegida>
-            }
-          />
+          {/* Placeholders temporários até o Marco 2 */}
+          <Route path="/minhas-consultas" element={<p>Paciente</p>} />
+          <Route path="/medico" element={<p>Médico</p>} />
+          <Route path="/admin" element={<p>Admin</p>} />
 
-          <Route
-            path="/conta"
-            element={
-              <RotaProtegida rolesPermitidas={['PATIENT']}>
-                <ContaPage />
-              </RotaProtegida>
-            }
-          />
-
-          {/* Dashboard administrativo 
-          <Route
-            path="/admin"
-            element={
-              <RotaProtegida rolesPermitidas={['ADMIN']}>
-                <AdminDashboardPage />
-              </RotaProtegida>
-            }
-          />*/}
-
+          {/* Redirecionamento declarativo de fallback */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </HashRouter>
